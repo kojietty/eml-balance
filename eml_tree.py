@@ -68,6 +68,15 @@ class EMLNode:
             return None
         return 1 + lk + rk
 
+    @property
+    def depth(self) -> int | None:
+        """木の深さ (根から最遠葉までのエッジ数)"""
+        ld = self.left.depth
+        rd = self.right.depth
+        if ld is None or rd is None:
+            return None
+        return 1 + max(ld, rd)
+
     def eval(self, env: dict) -> complex:
         lv = self.left.eval(env)
         rv = self.right.eval(env)
@@ -87,7 +96,8 @@ class EMLNode:
 
 class One:
     """Terminal: 定数 1"""
-    K = 1
+    K     = 1
+    depth = 0
 
     def eval(self, _env: dict) -> complex:
         return complex(1.0)
@@ -98,7 +108,8 @@ class One:
 
 class Var:
     """Terminal: 変数またはパラメータ (env から値を参照)"""
-    K = 1
+    K     = 1
+    depth = 0
 
     def __init__(self, name: str):
         self.name = name
@@ -218,7 +229,8 @@ def SQ(x) -> EMLNode:
 
 class _TrigNode:
     """sin/cos の短縮ノード: Im/Re(eml(i*x, 1)) を表す"""
-    K = None   # 完全展開では K >= 88
+    K     = None   # 完全展開では K >= 88
+    depth = None   # 完全展開では depth >= 50 (i の EML 木の深さによる)
 
     def __init__(self, func: str, x):
         assert func in ("sin", "cos")
