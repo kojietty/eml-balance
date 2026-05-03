@@ -1,6 +1,5 @@
 # EML演算子による倒立振子のシステム同定
-
-卒業論文「EML演算子による倒立振子のシステム同定」の実験コード。
+「EML演算子による倒立振子のシステム同定」の実験コード。
 
 論文: arXiv:2603.21852v2 — *"All elementary functions from a single operator"*
 (Andrzej Odrzywolek, Jagiellonian University, 2025)
